@@ -1,0 +1,29 @@
+<% content_for :title, @employee.full_name %>
+
+<section class="page-header">
+  <div>
+    <p class="eyebrow">Employee profile</p>
+    <h1><%= @employee.full_name %></h1>
+    <p class="section-copy"><%= @employee.designation %> in <%= @employee.department.name %></p>
+  </div>
+
+  <div class="button-group">
+    <%= link_to "Edit", edit_employee_path(@employee), class: "primary-button" %>
+    <%= link_to "Back", employees_path, class: "secondary-button" %>
+  </div>
+</section>
+
+<section class="detail-grid">
+  <article class="detail-card">
+    <span>Email</span>
+    <strong><%= @employee.email %></strong>
+  </article>
+  <article class="detail-card">
+    <span>Department</span>
+    <strong><%= @employee.department.name %></strong>
+  </article>
+  <article class="detail-card">
+    <span>Submitted Bills</span>
+    <strong><%= @employee.bills.count %></strong>
+  </article>
+</section>

@@ -1,0 +1,39 @@
+<% content_for :title, "All Bills" %>
+
+<section class="page-header">
+  <div>
+    <p class="eyebrow">Admin</p>
+    <h1>Submitted bills</h1>
+    <p class="section-copy">Review every reimbursement request and settle claims directly from the queue.</p>
+  </div>
+</section>
+
+<section class="panel">
+  <table>
+    <thead>
+      <tr>
+        <th>Employee</th>
+        <th>Email</th>
+        <th>Type</th>
+        <th>Amount</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @bills.each do |bill| %>
+        <tr>
+          <td><%= bill.user.display_name %></td>
+          <td><%= bill.user.email %></td>
+          <td><%= bill.bill_type.titleize %></td>
+          <td><%= number_to_currency(bill.amount) %></td>
+          <td><span class="status-pill <%= bill.status %>"><%= bill.status.titleize %></span></td>
+          <td class="actions-cell">
+            <%= button_to "Approve", admin_bill_path(bill, status: :approved), method: :patch, class: "inline-button success-link" %>
+            <%= button_to "Reject", admin_bill_path(bill, status: :rejected), method: :patch, class: "inline-button danger-link" %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</section>

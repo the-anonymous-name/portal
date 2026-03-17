@@ -1,0 +1,36 @@
+<% content_for :title, "Submit Bill" %>
+
+<section class="page-header">
+  <div>
+    <p class="eyebrow">Employee</p>
+    <h1>Submit a bill</h1>
+    <p class="section-copy">Enter the amount and choose the reimbursement type for review.</p>
+  </div>
+</section>
+
+<section class="panel form-panel">
+  <% if @bill.errors.any? %>
+    <div class="error-card">
+      <h2>Please fix the following:</h2>
+      <ul>
+        <% @bill.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <%= form_with model: @bill, class: "stacked-form" do |form| %>
+    <div class="field">
+      <%= form.label :bill_type, "Bill Type" %>
+      <%= form.select :bill_type, Bill.bill_types.keys.map { |type| [type.titleize, type] }, { prompt: "Select a type" }, required: true %>
+    </div>
+
+    <div class="field">
+      <%= form.label :amount, "Amount" %>
+      <%= form.number_field :amount, step: 0.01, min: 0.01, required: true %>
+    </div>
+
+    <%= form.submit "Submit Bill", class: "primary-button" %>
+  <% end %>
+</section>

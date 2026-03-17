@@ -1,0 +1,11 @@
+<% content_for :title, "Edit Employee" %>
+
+<section class="page-header">
+  <div>
+    <p class="eyebrow">Admin</p>
+    <h1>Edit employee</h1>
+    <p class="section-copy">Update profile details, department assignment, or account credentials.</p>
+  </div>
+</section>
+
+<%= render "form", employee: @employee, submit_label: "Save Changes" %>

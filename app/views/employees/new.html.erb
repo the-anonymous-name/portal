@@ -1,0 +1,11 @@
+<% content_for :title, "New Employee" %>
+
+<section class="page-header">
+  <div>
+    <p class="eyebrow">Admin</p>
+    <h1>Add employee</h1>
+    <p class="section-copy">Create the employee profile and their sign-in account in one step.</p>
+  </div>
+</section>
+
+<%= render "form", employee: @employee, submit_label: "Create Employee" %>

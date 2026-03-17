@@ -1,0 +1,99 @@
+<% content_for :title, "Dashboard" %>
+
+<section class="page-header">
+  <div>
+    <p class="eyebrow"><%= current_user.role.titleize %> workspace</p>
+    <h1><%= current_user.admin? ? "Operations overview" : "Your reimbursements" %></h1>
+    <p class="section-copy">
+      <%= current_user.admin? ? "Track employees, departments, and pending approvals from one place." : "Submit claims and keep an eye on every reimbursement status." %>
+    </p>
+  </div>
+</section>
+
+<% if current_user.admin? %>
+  <section class="stats-grid">
+    <article class="stat-card">
+      <span>Employees</span>
+      <strong><%= @employees_count %></strong>
+    </article>
+    <article class="stat-card">
+      <span>Departments</span>
+      <strong><%= @departments_count %></strong>
+    </article>
+    <article class="stat-card accent">
+      <span>Pending Bills</span>
+      <strong><%= @pending_bills_count %></strong>
+    </article>
+  </section>
+
+  <section class="panel">
+    <div class="panel-heading">
+      <h2>Recent bill activity</h2>
+      <%= link_to "Review all bills", admin_bills_path, class: "text-link" %>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Employee</th>
+          <th>Type</th>
+          <th>Amount</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @recent_bills.each do |bill| %>
+          <tr>
+            <td><%= bill.user.display_name %></td>
+            <td><%= bill.bill_type.titleize %></td>
+            <td><%= number_to_currency(bill.amount) %></td>
+            <td><span class="status-pill <%= bill.status %>"><%= bill.status.titleize %></span></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </section>
+<% else %>
+  <section class="stats-grid">
+    <article class="stat-card">
+      <span>Department</span>
+      <strong><%= @employee&.department&.name || "Not assigned" %></strong>
+    </article>
+    <article class="stat-card">
+      <span>Designation</span>
+      <strong><%= @employee&.designation || "Not assigned" %></strong>
+    </article>
+    <article class="stat-card accent">
+      <span>Pending claims</span>
+      <strong><%= current_user.bills.pending.count %></strong>
+    </article>
+  </section>
+
+  <section class="panel">
+    <div class="panel-heading">
+      <h2>Latest submissions</h2>
+      <%= link_to "View all bills", bills_path, class: "text-link" %>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Amount</th>
+          <th>Status</th>
+          <th>Submitted</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @recent_bills.each do |bill| %>
+          <tr>
+            <td><%= bill.bill_type.titleize %></td>
+            <td><%= number_to_currency(bill.amount) %></td>
+            <td><span class="status-pill <%= bill.status %>"><%= bill.status.titleize %></span></td>
+            <td><%= l(bill.created_at, format: :short) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </section>
+<% end %>

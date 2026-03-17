@@ -1,0 +1,23 @@
+<% content_for :title, "Sign In" %>
+
+<section class="auth-card">
+  <div>
+    <p class="eyebrow">Employee Reimbursement Portal</p>
+    <h1>Sign in</h1>
+    <p class="section-copy">Use your email address and password to access the reimbursement workspace.</p>
+  </div>
+
+  <%= form_with url: session_path, class: "stacked-form" do |form| %>
+    <div class="field">
+      <%= form.label :email, "Email address" %>
+      <%= form.email_field :email, required: true, autofocus: true, value: params[:email] %>
+    </div>
+
+    <div class="field">
+      <%= form.label :password, "Password" %>
+      <%= form.password_field :password, required: true %>
+    </div>
+
+    <%= form.submit "Sign In", class: "primary-button" %>
+  <% end %>
+</section>

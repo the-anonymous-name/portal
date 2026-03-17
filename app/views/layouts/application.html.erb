@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Portal" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Portal">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
+    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%# Includes all stylesheet files in app/assets/stylesheets %>
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+  </head>
+
+  <body>
+    <div class="app-shell">
+      <% if signed_in? %>
+        <aside class="sidebar">
+          <div>
+            <p class="eyebrow">Reimbursement Portal</p>
+            <h1>Workspace</h1>
+            <p class="sidebar-copy">Settle claims, manage employees, and keep expenses moving.</p>
+          </div>
+
+          <nav class="sidebar-nav">
+            <%= link_to "Dashboard", root_path, class: ("active" if current_page?(root_path)) %>
+            <% if current_user.admin? %>
+              <%= link_to "Employees", employees_path, class: ("active" if controller_name == "employees") %>
+              <%= link_to "All Bills", admin_bills_path, class: ("active" if controller_path == "admin/bills") %>
+            <% else %>
+              <%= link_to "Submit Bill", new_bill_path, class: ("active" if current_page?(new_bill_path)) %>
+              <%= link_to "My Bills", bills_path, class: ("active" if current_page?(bills_path)) %>
+            <% end %>
+          </nav>
+
+          <div class="sidebar-user">
+            <p class="user-name"><%= current_user.display_name %></p>
+            <p class="user-role"><%= current_user.role.titleize %></p>
+            <%= button_to "Sign Out", session_path, method: :delete, class: "ghost-button" %>
+          </div>
+        </aside>
+      <% end %>
+
+      <main class="<%= signed_in? ? 'main-content' : 'auth-shell' %>">
+        <% flash.each do |key, value| %>
+          <div class="flash <%= key %>"><%= value %></div>
+        <% end %>
+        <%= yield %>
+      </main>
+    </div>
+  </body>
+</html>

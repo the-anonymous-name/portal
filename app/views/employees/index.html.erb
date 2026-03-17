@@ -1,0 +1,40 @@
+<% content_for :title, "Employees" %>
+
+<section class="page-header">
+  <div>
+    <p class="eyebrow">Admin</p>
+    <h1>Employees</h1>
+    <p class="section-copy">Manage employee records, department assignments, and account access.</p>
+  </div>
+
+  <%= link_to "Add Employee", new_employee_path, class: "primary-button" %>
+</section>
+
+<section class="panel">
+  <table>
+    <thead>
+      <tr>
+        <th>Full Name</th>
+        <th>Email</th>
+        <th>Designation</th>
+        <th>Department</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @employees.each do |employee| %>
+        <tr>
+          <td><%= employee.full_name %></td>
+          <td><%= employee.email %></td>
+          <td><%= employee.designation %></td>
+          <td><%= employee.department.name %></td>
+          <td class="actions-cell">
+            <%= link_to "View", employee_path(employee), class: "text-link" %>
+            <%= link_to "Edit", edit_employee_path(employee), class: "text-link" %>
+            <%= button_to "Delete", employee_path(employee), method: :delete, data: { turbo_confirm: "Delete this employee?" }, class: "inline-button danger-link" %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</section>
